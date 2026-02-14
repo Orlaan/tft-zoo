@@ -10,27 +10,27 @@ See: .planning/PROJECT.md (updated 2026-02-14)
 ## Current Position
 
 Phase: 1 of 4 (Board and Rendering)
-Plan: 0 of 2 in current phase
-Status: Ready to plan
-Last activity: 2026-02-14 -- Roadmap created (4 phases, 10 plans, 30 requirements mapped)
+Plan: 1 of 2 in current phase
+Status: In progress
+Last activity: 2026-02-14 -- Completed 01-01-PLAN.md (project scaffold + 3D hex board)
 
-Progress: [..........] 0%
+Progress: [#.........] 10%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 0
-- Average duration: -
-- Total execution time: 0 hours
+- Total plans completed: 1
+- Average duration: 4min
+- Total execution time: 4min
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
-| - | - | - | - |
+| 01-board-and-rendering | 1/2 | 4min | 4min |
 
 **Recent Trend:**
-- Last 5 plans: -
+- Last 5 plans: 01-01 (4min)
 - Trend: -
 
 *Updated after each plan completion*
@@ -45,6 +45,10 @@ Recent decisions affecting current work:
 - [Roadmap]: Compressed research's 6 phases into 4 for quick depth -- merged traits into economy phase, merged items/flow/AI into final phase
 - [Roadmap]: Axial hex coordinates from day one per research pitfall guidance
 - [Roadmap]: Simulation/rendering separation established in Phase 1, enforced in Phase 3 combat
+- [01-01]: Flat-top hex orientation with mesh.rotation.y = PI/6 for CylinderGeometry
+- [01-01]: honeycomb x -> Three.js x, honeycomb y -> Three.js z mapping convention
+- [01-01]: Shared CylinderGeometry, cloned MeshStandardMaterial per tile for independent emissive
+- [01-01]: Camera at (centerX, 10, centerZ+8) for ~45-degree isometric view
 
 ### Pending Todos
 
@@ -58,5 +62,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-02-14
-Stopped at: Roadmap created, ready to plan Phase 1
+Stopped at: Completed 01-01-PLAN.md, ready for 01-02
 Resume file: None
