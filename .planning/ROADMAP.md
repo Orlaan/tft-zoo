@@ -12,7 +12,7 @@ Zoo Fight Tactics delivers the core TFT auto-battler loop -- buy, place, fight, 
 
 Decimal phases appear between their surrounding integers in numeric order.
 
-- [ ] **Phase 1: Board and Rendering** - 3D hex board with animal sprites and drag-and-drop placement
+- [x] **Phase 1: Board and Rendering** - 3D hex board with animal sprites and drag-and-drop placement
 - [ ] **Phase 2: Units, Economy, and Traits** - Shop, gold economy, unit roster, star upgrades, bench, leveling, and trait synergies
 - [ ] **Phase 3: Combat** - Tick-based auto-combat with targeting, abilities, mana, health bars, animations, and player HP/elimination
 - [ ] **Phase 4: Items, Game Flow, and AI** - Item system, round structure, AI opponents, scouting, and win/loss conditions
@@ -31,8 +31,8 @@ Decimal phases appear between their surrounding integers in numeric order.
 **Plans**: 2 plans
 
 Plans:
-- [ ] 01-01: Three.js scene setup with 3D hex grid rendering and camera controls
-- [ ] 01-02: 2D sprite planes, asset loading, and drag-and-drop unit placement via raycasting
+- [x] 01-01: Three.js scene setup with 3D hex grid rendering and camera controls
+- [x] 01-02: 2D sprite planes, asset loading, and drag-and-drop unit placement via raycasting
 
 ### Phase 2: Units, Economy, and Traits
 **Goal**: Players can buy zoo animals from a shop using gold, place them on the board, see star upgrades when collecting 3 copies, manage a bench, level up, and see trait synergies activate based on board composition
@@ -91,7 +91,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Board and Rendering | 0/2 | Not started | - |
+| 1. Board and Rendering | 2/2 | Complete | 2026-02-14 |
 | 2. Units, Economy, and Traits | 0/3 | Not started | - |
 | 3. Combat | 0/2 | Not started | - |
 | 4. Items, Game Flow, and AI | 0/3 | Not started | - |

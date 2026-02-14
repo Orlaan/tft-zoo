@@ -9,10 +9,10 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Board & Rendering
 
-- [ ] **BOARD-01**: 3D hex grid board rendered with Three.js
-- [ ] **BOARD-02**: 2D animal sprites displayed on planes in 3D scene
+- [x] **BOARD-01**: 3D hex grid board rendered with Three.js
+- [x] **BOARD-02**: 2D animal sprites displayed on planes in 3D scene
 - [ ] **BOARD-03**: Board slot count scales with player level
-- [ ] **BOARD-04**: Drag-and-drop unit placement on hex tiles
+- [x] **BOARD-04**: Drag-and-drop unit placement on hex tiles
 
 ### Economy
 
@@ -102,10 +102,10 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| BOARD-01 | Phase 1 | Pending |
-| BOARD-02 | Phase 1 | Pending |
+| BOARD-01 | Phase 1 | Complete |
+| BOARD-02 | Phase 1 | Complete |
 | BOARD-03 | Phase 2 | Pending |
-| BOARD-04 | Phase 1 | Pending |
+| BOARD-04 | Phase 1 | Complete |
 | ECON-01 | Phase 2 | Pending |
 | ECON-02 | Phase 2 | Pending |
 | ECON-03 | Phase 2 | Pending |
