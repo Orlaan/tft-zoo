@@ -102,42 +102,42 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| BOARD-01 | — | Pending |
-| BOARD-02 | — | Pending |
-| BOARD-03 | — | Pending |
-| BOARD-04 | — | Pending |
-| ECON-01 | — | Pending |
-| ECON-02 | — | Pending |
-| ECON-03 | — | Pending |
-| ECON-04 | — | Pending |
-| ECON-05 | — | Pending |
-| UNIT-01 | — | Pending |
-| UNIT-02 | — | Pending |
-| UNIT-03 | — | Pending |
-| TRAIT-01 | — | Pending |
-| TRAIT-02 | — | Pending |
-| TRAIT-03 | — | Pending |
-| COMBAT-01 | — | Pending |
-| COMBAT-02 | — | Pending |
-| COMBAT-03 | — | Pending |
-| COMBAT-04 | — | Pending |
-| COMBAT-05 | — | Pending |
-| COMBAT-06 | — | Pending |
-| COMBAT-07 | — | Pending |
-| ITEM-01 | — | Pending |
-| ITEM-02 | — | Pending |
-| ITEM-03 | — | Pending |
-| ITEM-04 | — | Pending |
-| FLOW-01 | — | Pending |
-| FLOW-02 | — | Pending |
-| FLOW-03 | — | Pending |
-| FLOW-04 | — | Pending |
+| BOARD-01 | Phase 1 | Pending |
+| BOARD-02 | Phase 1 | Pending |
+| BOARD-03 | Phase 2 | Pending |
+| BOARD-04 | Phase 1 | Pending |
+| ECON-01 | Phase 2 | Pending |
+| ECON-02 | Phase 2 | Pending |
+| ECON-03 | Phase 2 | Pending |
+| ECON-04 | Phase 2 | Pending |
+| ECON-05 | Phase 2 | Pending |
+| UNIT-01 | Phase 2 | Pending |
+| UNIT-02 | Phase 2 | Pending |
+| UNIT-03 | Phase 2 | Pending |
+| TRAIT-01 | Phase 2 | Pending |
+| TRAIT-02 | Phase 2 | Pending |
+| TRAIT-03 | Phase 2 | Pending |
+| COMBAT-01 | Phase 3 | Pending |
+| COMBAT-02 | Phase 3 | Pending |
+| COMBAT-03 | Phase 3 | Pending |
+| COMBAT-04 | Phase 3 | Pending |
+| COMBAT-05 | Phase 3 | Pending |
+| COMBAT-06 | Phase 3 | Pending |
+| COMBAT-07 | Phase 3 | Pending |
+| ITEM-01 | Phase 4 | Pending |
+| ITEM-02 | Phase 4 | Pending |
+| ITEM-03 | Phase 4 | Pending |
+| ITEM-04 | Phase 4 | Pending |
+| FLOW-01 | Phase 4 | Pending |
+| FLOW-02 | Phase 4 | Pending |
+| FLOW-03 | Phase 4 | Pending |
+| FLOW-04 | Phase 4 | Pending |
 
 **Coverage:**
 - v1 requirements: 30 total
-- Mapped to phases: 0
-- Unmapped: 30
+- Mapped to phases: 30
+- Unmapped: 0
 
 ---
 *Requirements defined: 2026-02-14*
-*Last updated: 2026-02-14 after initial definition*
+*Last updated: 2026-02-14 after roadmap creation*
