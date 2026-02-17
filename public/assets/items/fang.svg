@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="fang">
+  <defs>
+    <linearGradient id="g-fang" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#b5547d"/>
+      <stop offset="100%" stop-color="#6d334c"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="56" height="56" rx="12" fill="url(#g-fang)" stroke="#eaf2ff" stroke-width="3"/>
+  <path d="M10 18 C18 9, 29 7, 42 10" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="3" stroke-linecap="round"/>
+  
+        <path d="M20 20 L44 20 L36 46 L28 46 Z" fill="#fdf6ff"/>
+        <path d="M29 20 L29 29 C29 33, 31 36, 32 40 C33 36, 35 33, 35 29 L35 20" fill="#6d334c" opacity="0.35"/>
+      
+</svg>

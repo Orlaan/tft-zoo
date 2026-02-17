@@ -1,3 +1,5 @@
+import type { ItemId } from '../data/items.ts';
+
 export interface HexCoord {
   q: number;
   r: number;
@@ -25,8 +27,10 @@ export interface UnitInstance {
     attackSpeed: number;
     range: number;
     mana: number;
+    armor: number;
+    magicResist: number;
   };
-  items: string[];
+  items: ItemId[];
 }
 
 export interface ShopSlot {
@@ -41,3 +45,20 @@ export interface ActiveTrait {
   nextThreshold: number | null;
   bonuses: import('../data/traits.ts').TraitBonus[];
 }
+
+export type {
+  CombatDamageEntry,
+  CombatEvent,
+  CombatHexCoord,
+  CombatHpDamage,
+  CombatResolveResult,
+  CombatRuntimeUnit,
+  CombatTeamId,
+  CombatTimedMultiplier,
+  CombatUnitSeed,
+  CombatUnitStats,
+  CombatUnitStatus,
+  CombatWinner,
+  ResolveCombatConfig,
+  ResolveCombatInput,
+} from './combat.js';

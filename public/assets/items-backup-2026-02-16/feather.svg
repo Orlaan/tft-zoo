@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="feather">
+  <defs>
+    <linearGradient id="g-feather" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#73cadf"/>
+      <stop offset="100%" stop-color="#3f7280"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="56" height="56" rx="12" fill="url(#g-feather)" stroke="#eaf2ff" stroke-width="3"/>
+  <path d="M10 18 C18 9, 29 7, 42 10" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="3" stroke-linecap="round"/>
+  
+        <path d="M20 42 C20 30, 28 18, 38 18 C44 18, 48 22, 48 28 C48 40, 36 48, 24 46" fill="none" stroke="#f4fcff" stroke-width="4" stroke-linecap="round"/>
+        <path d="M24 44 L40 24" fill="none" stroke="#f4fcff" stroke-width="3" stroke-linecap="round"/>
+        <path d="M28 38 L34 32" fill="none" stroke="#f4fcff" stroke-width="2" stroke-linecap="round"/>
+      
+</svg>

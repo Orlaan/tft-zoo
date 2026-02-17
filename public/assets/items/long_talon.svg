@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="long_talon">
+  <defs>
+    <linearGradient id="g-long_talon" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="hsl(203, 62%, 50%)"/>
+      <stop offset="100%" stop-color="hsl(203, 52%, 29%)"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="56" height="56" rx="12" fill="url(#g-long_talon)" stroke="#f7c76b" stroke-width="3"/>
+  <path d="M10 20 C18 10, 29 8, 43 11" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="3" stroke-linecap="round"/>
+  
+    <g transform="translate(16,16)">
+      <circle cx="8" cy="8" r="8" fill="rgba(6,8,14,0.28)"/>
+      <g transform="translate(-8,-8) scale(0.42)">
+        <path d="M18 44 L24 18 L29 44" fill="none" stroke="#f8f6ff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M28 44 L34 16 L38 44" fill="none" stroke="#f8f6ff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M37 44 L44 19 L47 44" fill="none" stroke="#f8f6ff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+    </g>
+    <g transform="translate(32,16)">
+      <circle cx="8" cy="8" r="8" fill="rgba(6,8,14,0.28)"/>
+      <g transform="translate(18,-8) scale(0.42)">
+        <path d="M44 18 C34 18, 24 26, 24 36 C24 42, 29 46, 35 46 C29 42, 30 34, 36 28 C40 24, 44 22, 49 22 C48 20, 46 18, 44 18 Z" fill="#fff9ea"/>
+      </g>
+    </g>
+    <path d="M32 16 L36 28 L48 32 L36 36 L32 48 L28 36 L16 32 L28 28 Z" fill="#fff8de"/>
+  
+</svg>

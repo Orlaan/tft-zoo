@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="claw">
+  <defs>
+    <linearGradient id="g-claw" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#cf5a67"/>
+      <stop offset="100%" stop-color="#7f2f39"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="56" height="56" rx="12" fill="url(#g-claw)" stroke="#eaf2ff" stroke-width="3"/>
+  <path d="M10 18 C18 9, 29 7, 42 10" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="3" stroke-linecap="round"/>
+  
+        <path d="M18 44 L24 18 L29 44" fill="none" stroke="#f8f6ff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M28 44 L34 16 L38 44" fill="none" stroke="#f8f6ff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M37 44 L44 19 L47 44" fill="none" stroke="#f8f6ff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      
+</svg>

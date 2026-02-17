@@ -22,8 +22,9 @@ export class SceneManager {
       100,
     );
     // Position camera above and behind center, looking down at ~45 degrees
+    // LookAt shifted +1.5z to push the board higher on screen (clears bench overlap)
     this.camera.position.set(center.x, 10, center.z + 8);
-    this.camera.lookAt(center.x, 0, center.z);
+    this.camera.lookAt(center.x, 0, center.z + 1.5);
 
     // Renderer
     this.renderer = new THREE.WebGLRenderer({
@@ -35,6 +36,13 @@ export class SceneManager {
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     this.renderer.shadowMap.enabled = true;
     this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+    // Surface context issues immediately in logs; white-screen symptoms often
+    // come from silent WebGL context loss.
+    this.renderer.domElement.addEventListener('webglcontextlost', (event) => {
+      event.preventDefault();
+      console.error('Main WebGL context lost');
+    });
 
     // Lighting
     this.setupLighting();

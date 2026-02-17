@@ -2,74 +2,76 @@
 
 ## Project Reference
 
-See: .planning/PROJECT.md (updated 2026-02-14)
+See: `.planning/PROJECT.md` (updated 2026-02-14)
 
-**Core value:** The core TFT gameplay loop -- buy, place, fight, adapt -- must feel satisfying and strategically interesting with zoo-themed animals on a hex board.
-**Current focus:** Phase 2: Units, Economy, and Traits
+**Core value:** The core TFT gameplay loop -- buy, place, fight, adapt -- must feel satisfying and strategically interesting with zoo-themed animals on a hex board.  
+**Current focus:** Phase 4.5 (INSERTED): Item Sprite Asset Search
 
 ## Current Position
 
-Phase: 2 of 4 (Units, Economy, and Traits)
-Plan: 1 of 3 in current phase
-Status: In progress
-Last activity: 2026-02-14 -- Completed 02-01-PLAN.md
+Phase: 4.5 inserted between `04-01` and `04-02`  
+Plan: 0 of 1 in current phase  
+Status: `04-5` queued; next actionable plan is `04-5-01`  
+Last activity: 2026-02-15 -- Added inserted phase `04-5` for item sprite source search
 
-Progress: [###.......] 30%
+Progress: [#######...] 77%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 3
-- Average duration: 3.3min
-- Total execution time: 10min
+- Total plans completed: 10
+- Latest completed plans: `03-5-02`, `04-01`
 
 **By Phase:**
 
-| Phase | Plans | Total | Avg/Plan |
-|-------|-------|-------|----------|
-| 01-board-and-rendering | 2/2 | 7min | 3.5min |
-| 02-units-economy-and-traits | 1/3 | 3min | 3min |
-
-**Recent Trend:**
-- Last 5 plans: 01-01 (4min), 01-02 (3min), 02-01 (3min)
-- Trend: stable
-
-*Updated after each plan completion*
+| Phase | Plans | Status |
+|-------|-------|--------|
+| 01-board-and-rendering | 2/2 | Complete |
+| 02-units-economy-and-traits | 3/3 | Complete |
+| 03-combat | 2/2 | Complete |
+| 03-5-animal-asset-integration | 2/2 | Complete |
+| 04-items-game-flow-and-ai | 1/3 | In progress |
+| 04-5-item-sprite-asset-search | 0/1 | Not started |
 
 ## Accumulated Context
 
 ### Decisions
 
-Decisions are logged in PROJECT.md Key Decisions table.
-Recent decisions affecting current work:
+Decisions are logged in `PROJECT.md` Key Decisions table.
+Recent decisions affecting upcoming work:
 
-- [Roadmap]: Compressed research's 6 phases into 4 for quick depth -- merged traits into economy phase, merged items/flow/AI into final phase
-- [Roadmap]: Axial hex coordinates from day one per research pitfall guidance
-- [Roadmap]: Simulation/rendering separation established in Phase 1, enforced in Phase 3 combat
-- [01-01]: Flat-top hex orientation with mesh.rotation.y = PI/6 for CylinderGeometry
-- [01-01]: honeycomb x -> Three.js x, honeycomb y -> Three.js z mapping convention
-- [01-01]: Shared CylinderGeometry, cloned MeshStandardMaterial per tile for independent emissive
-- [01-01]: Camera at (centerX, 10, centerZ+8) for ~45-degree isometric view
-- [01-02]: PlaneGeometry for sprites (not THREE.Sprite) for reliable raycasting
-- [01-02]: Custom pointer events instead of DragControls for ghost-on-cursor UX
-- [01-02]: OffscreenCanvas placeholder textures instead of PNG files
-- [02-01]: Formulaic stat scaling: tier N base HP = 400 + (N-1)*150, attack = 40 + (N-1)*15 with role adjustments
-- [02-01]: Bird trait uses 2/4 thresholds only (4 birds exist), all others use 2/4/6
-- [02-01]: Cumulative XP thresholds for simpler level-up logic
-- [02-01]: Star multipliers apply to base stats from definition, not current stats
-- [02-01]: UnitFactory.upgradeUnit preserves survivor ID for board position continuity
+- [02-02]: ShopManager tracks live unit instances to support board+bench triples and consistent selling.
+- [02-02]: Board units can be sold via right-click interaction on sprite.
+- [02-03]: Trait recalculation is always full recomputation from board state.
+- [02-03]: Trait panel hides zero-count traits and surfaces active tiers first.
+- [03-01]: Combat simulation is deterministic (seeded RNG) and event-log-first for animation playback.
+- [03-01]: Ability effects are grouped into MVP families with default fallback to single-target damage.
+- [03-02]: Combat playback consumes resolver events directly (no re-simulation in renderer).
+- [03-02]: Prep interactions are disabled during combat playback to protect board state integrity.
+- [03-5]: Asset phase inserted before items/game-flow to replace placeholder circles with production sprites.
+- [03-5-01]: Sprite manifest is now validated against full unit roster and source registry.
+- [03-5-01]: Texture loading pipeline supports non-throwing optional loads for fallback behavior.
+- [03-5-02]: SpriteRenderer now performs async manifest texture swaps with token-guarded fallback to placeholders.
+- [04-01]: Item system is data-driven (6 components, 15 pair recipes) with invalid-combine safety.
+- [04-01]: Item cap is enforced at equip and star-up merge time; overflow returns to item bench.
+- [04-5]: Inserted an item-sprite discovery phase before continuing game-flow/AI plans.
 
 ### Pending Todos
 
-None yet.
+- Run manual browser UAT for full Phase 2 interaction flow (`npm run dev`) and record findings.
+- Run manual browser UAT for Phase 3 combat playback pacing, recap readability, and elimination flow.
+- Run manual browser visual QA for Phase 3.5 real sprites during buy/place/combat loops.
+- Run manual browser UAT for Phase 4 item interactions (grant, combine, equip, cap behavior).
+- Execute `04-5-01` (item sprite source shortlist, license ledger, and per-item coverage matrix).
+- Plan and execute `04-02` (GamePhaseManager FSM, round/stage flow, PvE encounter scaffolding) after item sprite search output is captured.
 
 ### Blockers/Concerns
 
-- Asset sourcing: No single sprite pack covers all 20 zoo animals with consistent style and battle animations. May need PixelLab.ai ($12-25) or accept style inconsistency for MVP.
-- Combat ability design: 20 unique animal abilities have placeholder effect keys defined in 02-01. Creative design needed during Phase 3 planning.
+- Asset art direction: Phase 3.5 uses a temporary Twemoji idle-only set; production-consistent animated attack/death sheets are still pending.
+- Combat ability design: 20 unique animal abilities currently have placeholder effect keys and params.
 
 ## Session Continuity
 
-Last session: 2026-02-14
-Stopped at: Completed 02-01-PLAN.md
-Resume file: None
+Last session: 2026-02-15  
+Stopped at: Inserted Phase `04-5` and staged plan `04-5-01`  
+Resume file: `.planning/phases/04-5-item-sprite-asset-search/04-5-01-PLAN.md`

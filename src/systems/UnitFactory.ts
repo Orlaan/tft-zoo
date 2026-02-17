@@ -25,6 +25,8 @@ export function createUnit(defId: string): UnitInstance {
       attackSpeed: def.baseStats.attackSpeed,
       range: def.baseStats.range,
       mana: def.baseStats.mana,
+      armor: def.baseStats.armor,
+      magicResist: def.baseStats.magicResist,
     },
     items: [],
   };
@@ -61,7 +63,7 @@ export function upgradeUnit(units: UnitInstance[]): UnitInstance {
   const multiplier = STAR_MULTIPLIERS[newStar];
 
   // Collect items from all 3 units (survivor keeps its items, gains others')
-  const allItems: string[] = [];
+  const allItems: UnitInstance['items'] = [];
   for (const u of units) {
     allItems.push(...u.items);
   }
@@ -76,6 +78,8 @@ export function upgradeUnit(units: UnitInstance[]): UnitInstance {
       attackSpeed: def.baseStats.attackSpeed,
       range: def.baseStats.range,
       mana: def.baseStats.mana,
+      armor: def.baseStats.armor,
+      magicResist: def.baseStats.magicResist,
     },
     items: allItems,
   };
@@ -99,15 +103,20 @@ export function checkTriple(
   return null;
 }
 
-/** Get the sell price for a unit. cost * (1 for 1-star, 3 for 2-star, 9 for 3-star). */
+/**
+ * Get the sell price for a unit.
+ * - 1-star: full buy price
+ * - 2-star: total buy value minus 1
+ * - 3-star: total buy value minus 3
+ */
 export function getSellPrice(unit: UnitInstance): number {
   const def = getDefinition(unit.defId);
   switch (unit.star) {
     case 1:
       return def.cost;
     case 2:
-      return def.cost * 3;
+      return def.cost * 3 - 1;
     case 3:
-      return def.cost * 9;
+      return def.cost * 9 - 3;
   }
 }

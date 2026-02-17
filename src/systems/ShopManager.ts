@@ -1,4 +1,5 @@
-import { ECONOMY, SHOP_ODDS } from '../data/constants.js';
+import { ECONOMY, ITEM_SYSTEM, SHOP_ODDS } from '../data/constants.js';
+import type { ItemId } from '../data/items.js';
 import { getDefinition } from './UnitFactory.js';
 import { createUnit, upgradeUnit, checkTriple, getSellPrice } from './UnitFactory.js';
 import type { UnitPool } from './UnitPool.js';
@@ -16,6 +17,7 @@ import { eventBus } from '../core/EventBus.js';
  */
 export class ShopManager {
   private pool: UnitPool;
+  private unitsById = new Map<string, UnitInstance>();
 
   constructor(pool: UnitPool) {
     this.pool = pool;
@@ -127,15 +129,8 @@ export class ShopManager {
    * Called before rerolling or at round start.
    */
   private returnShopToPool(): void {
-    const slots = shopStore.getState().slots;
-    for (const slot of slots) {
-      if (slot) {
-        // Shop offerings are "reserved" from the pool during roll via display only,
-        // they were never taken from the pool. No need to return them.
-        // NOTE: In our implementation, shop offerings are just references,
-        // the pool.take() happens on buy. So no return needed here.
-      }
-    }
+    // Offerings are not reserved from the pool in this implementation.
+    // Copies are only taken when buyUnit succeeds.
   }
 
   /**
@@ -162,6 +157,7 @@ export class ShopManager {
 
     // Create unit instance
     const unit = createUnit(slot.defId);
+    this.unitsById.set(unit.id, unit);
 
     // Add to bench
     const benchIndex = benchStore.getState().addUnit(unit);
@@ -169,6 +165,7 @@ export class ShopManager {
       // Bench full: refund gold and return to pool
       playerStore.getState().addGold(slot.cost);
       this.pool.return(slot.defId);
+      this.unitsById.delete(unit.id);
       return null;
     }
 
@@ -193,71 +190,27 @@ export class ShopManager {
    * Returns the sell price or 0 if unit not found.
    */
   sellUnit(unitId: string): number {
-    // Try to find unit on bench first
-    let unit = benchStore.getState().getUnit(unitId);
-    let location: 'bench' | 'board' = 'bench';
+    const unit = this.unitsById.get(unitId);
+    if (!unit) return 0;
 
-    if (!unit) {
-      // Check board placements
-      const placement = boardStore
-        .getState()
-        .placements.find((p) => p.unitId === unitId);
-      if (!placement) return 0;
-
-      // For board units, we need to find the unit instance.
-      // Board only stores unitId/unitType, not the full UnitInstance.
-      // We need the unit data from a lookup. For now, we create a minimal instance
-      // from the placement info to calculate sell price.
-      // NOTE: In a full implementation, we'd have a unit registry.
-      // For now, sell board units at base cost (1-star assumed).
-      location = 'board';
+    const onBoard = boardStore.getState().placements.some((p) => p.unitId === unitId);
+    const removedFromBench = benchStore.getState().removeUnit(unitId);
+    if (!onBoard && !removedFromBench) {
+      return 0;
     }
 
-    if (location === 'bench' && unit) {
-      const sellPrice = getSellPrice(unit);
-      const copiesReturned = unit.star === 1 ? 1 : unit.star === 2 ? 3 : 9;
-
-      // Remove from bench
-      benchStore.getState().removeUnit(unitId);
-
-      // Return copies to pool
-      this.pool.return(unit.defId, copiesReturned);
-
-      // Add gold
-      playerStore.getState().addGold(sellPrice);
-
-      // Emit event
-      eventBus.emit('UNIT_SOLD', {
-        unitId,
-        unitDefId: unit.defId,
-        refund: sellPrice,
-      });
-
-      return sellPrice;
+    if (onBoard) {
+      boardStore.getState().removeUnit(unitId);
+      eventBus.emit('UNIT_REMOVED_FROM_BOARD', { unitId });
     }
 
-    return 0;
-  }
-
-  /**
-   * Sell a unit from the board. Requires the UnitInstance data
-   * since board only stores placement info (unitId, unitType).
-   */
-  sellBoardUnit(unitId: string, unit: UnitInstance): number {
     const sellPrice = getSellPrice(unit);
     const copiesReturned = unit.star === 1 ? 1 : unit.star === 2 ? 3 : 9;
 
-    // Remove from board state
-    boardStore.getState().removeUnit(unitId);
-
-    // Return copies to pool
     this.pool.return(unit.defId, copiesReturned);
-
-    // Add gold
     playerStore.getState().addGold(sellPrice);
+    this.unitsById.delete(unitId);
 
-    // Emit events
-    eventBus.emit('UNIT_REMOVED_FROM_BOARD', { unitId });
     eventBus.emit('UNIT_SOLD', {
       unitId,
       unitDefId: unit.defId,
@@ -265,6 +218,15 @@ export class ShopManager {
     });
 
     return sellPrice;
+  }
+
+  /**
+   * Sell a unit from the board. Requires the UnitInstance data
+   * since board only stores placement info (unitId, unitType).
+   */
+  sellBoardUnit(unitId: string, unit: UnitInstance): number {
+    this.unitsById.set(unitId, unit);
+    return this.sellUnit(unitId);
   }
 
   /**
@@ -287,30 +249,39 @@ export class ShopManager {
     defId: string,
     starLevel: 1 | 2,
   ): UnitInstance | null {
-    // Gather all units from bench and board with matching defId and star
+    const boardIds = new Set(
+      boardStore.getState().placements.map((placement) => placement.unitId),
+    );
     const benchUnits = benchStore.getState().getAllUnits();
+    const benchIds = new Set(benchUnits.map((unit) => unit.id));
 
-    // Board only stores placements (unitId, unitType), not full instances.
-    // For star upgrade tracking, we need to track unit instances separately.
-    // We'll check bench-only for now, since units are always purchased to bench first.
-    // Board units would need a unit registry (tracked via unitId -> UnitInstance map).
-    // This will be enhanced when board placement is wired up.
+    const inPlayUnits = Array.from(this.unitsById.values()).filter(
+      (unit) =>
+        (boardIds.has(unit.id) || benchIds.has(unit.id)) &&
+        unit.defId === defId &&
+        unit.star === starLevel,
+    );
 
-    const triple = checkTriple(defId, starLevel, benchUnits);
+    const triple = checkTriple(defId, starLevel, inPlayUnits);
     if (!triple) return null;
 
-    // Perform upgrade
-    const upgraded = upgradeUnit(triple);
+    const survivor = triple.find((unit) => boardIds.has(unit.id)) ?? triple[0]!;
+    const consumed = triple.filter((unit) => unit.id !== survivor.id);
+    const upgraded = this.enforceUnitItemLimit(upgradeUnit([survivor, ...consumed]));
 
-    // The survivor (first unit, triple[0]) stays in its bench slot
-    // Remove the other 2 units from bench
-    const survivorId = triple[0]!.id;
-    for (let i = 1; i < 3; i++) {
-      benchStore.getState().removeUnit(triple[i]!.id);
+    for (const consumedUnit of consumed) {
+      const removedBenchUnit = benchStore.getState().removeUnit(consumedUnit.id);
+      if (!removedBenchUnit && boardIds.has(consumedUnit.id)) {
+        boardStore.getState().removeUnit(consumedUnit.id);
+        eventBus.emit('UNIT_REMOVED_FROM_BOARD', { unitId: consumedUnit.id });
+      }
+      this.unitsById.delete(consumedUnit.id);
     }
 
-    // Replace the survivor with the upgraded version
-    benchStore.getState().replaceUnit(survivorId, upgraded);
+    if (benchStore.getState().getUnit(survivor.id)) {
+      benchStore.getState().replaceUnit(survivor.id, upgraded);
+    }
+    this.unitsById.set(upgraded.id, upgraded);
 
     // Emit star-up event
     eventBus.emit('UNIT_STARRED_UP', {
@@ -324,5 +295,106 @@ export class ShopManager {
     }
 
     return upgraded;
+  }
+
+  /**
+   * Read-only lookup for a live unit instance by ID.
+   * Used by combat setup to fetch current star level/stats.
+   */
+  getUnitInstance(unitId: string): UnitInstance | null {
+    return this.unitsById.get(unitId) ?? null;
+  }
+
+  /**
+   * Add an item to a unit if it has free item slots.
+   * Returns false when unit is missing or already at item cap.
+   */
+  addItemToUnit(unitId: string, itemId: ItemId): boolean {
+    const current = this.unitsById.get(unitId);
+    if (!current) return false;
+    if (current.items.length >= ITEM_SYSTEM.UNIT_ITEM_LIMIT) {
+      return false;
+    }
+
+    const updated: UnitInstance = {
+      ...current,
+      items: [...current.items, itemId],
+    };
+    this.unitsById.set(unitId, updated);
+
+    if (benchStore.getState().getUnit(unitId)) {
+      benchStore.getState().replaceUnit(unitId, updated);
+    }
+
+    return true;
+  }
+
+  /**
+   * Returns all currently owned units and their location for item UI.
+   */
+  getOwnedUnitsWithLocation(): Array<{
+    unit: UnitInstance;
+    location: 'board' | 'bench';
+  }> {
+    const boardIds = new Set(
+      boardStore.getState().placements.map((placement) => placement.unitId),
+    );
+    const result: Array<{ unit: UnitInstance; location: 'board' | 'bench' }> = [];
+
+    for (const unit of this.unitsById.values()) {
+      result.push({
+        unit,
+        location: boardIds.has(unit.id) ? 'board' : 'bench',
+      });
+    }
+
+    return result;
+  }
+
+  /**
+   * Check if buying a unit with this defId would trigger a star upgrade.
+   * Returns 0 if no upgrade, 2 if it would create a 2-star, 3 if it would cascade to 3-star.
+   */
+  wouldStarUp(defId: string): 0 | 2 | 3 {
+    const boardIds = new Set(
+      boardStore.getState().placements.map((p) => p.unitId),
+    );
+    const benchUnits = benchStore.getState().getAllUnits();
+    const benchIds = new Set(benchUnits.map((u) => u.id));
+
+    const owned = Array.from(this.unitsById.values()).filter(
+      (u) => (boardIds.has(u.id) || benchIds.has(u.id)) && u.defId === defId,
+    );
+
+    const oneStars = owned.filter((u) => u.star === 1).length;
+    const twoStars = owned.filter((u) => u.star === 2).length;
+
+    // Buying adds a 1-star copy
+    if (oneStars >= 2) {
+      // Would form a 2-star. Check cascade to 3-star.
+      if (twoStars >= 2) return 3;
+      return 2;
+    }
+    return 0;
+  }
+
+  private enforceUnitItemLimit(unit: UnitInstance): UnitInstance {
+    if (unit.items.length <= ITEM_SYSTEM.UNIT_ITEM_LIMIT) {
+      return unit;
+    }
+
+    const kept = unit.items.slice(0, ITEM_SYSTEM.UNIT_ITEM_LIMIT);
+    const overflow = unit.items.slice(ITEM_SYSTEM.UNIT_ITEM_LIMIT);
+    for (const itemId of overflow) {
+      eventBus.emit('ITEM_RETURNED_TO_BENCH', {
+        unitId: unit.id,
+        itemId,
+      });
+    }
+
+    return {
+      ...unit,
+      items: kept,
+    };
   }
 }

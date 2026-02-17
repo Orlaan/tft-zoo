@@ -58,9 +58,15 @@ export const ECONOMY = {
   XP_PER_ROUND: 2,
   SHOP_SIZE: 5,
   BENCH_SIZE: 9,
-  STARTING_GOLD: 0,
+  STARTING_GOLD: 5,
   STARTING_HP: 100,
   STARTING_LEVEL: 1,
+} as const;
+
+/** Item system constraints */
+export const ITEM_SYSTEM = {
+  BENCH_SIZE: 10,
+  UNIT_ITEM_LIMIT: 3,
 } as const;
 
 /** Streak bonus gold */

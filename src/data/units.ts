@@ -9,6 +9,8 @@ export interface UnitDefinition {
     attackSpeed: number;
     range: number;
     mana: number;
+    armor: number;
+    magicResist: number;
   };
   ability: {
     name: string;
@@ -18,22 +20,28 @@ export interface UnitDefinition {
   };
 }
 
-// Stat formula baseline: tier N -> HP = 400 + (N-1)*150, attack = 40 + (N-1)*15
-// Adjustments: tanks +20% HP, assassins +20% attack, ranged get lower HP but range 2-4
-// Attack speed: melee (range 1) 0.6-0.8, ranged (range 2+) 0.5-0.7
-// Mana: 40-100
-
+// Stat targets by role:
+// - Tanks: highest HP + armor + magic resist, lower attack DPS.
+// - Attack carries: lower durability, highest attack DPS.
+// - Magic carries: mid durability, lower basic-attack DPS.
 export const UNIT_DEFINITIONS: UnitDefinition[] = [
   // =====================
-  // TIER 1 (cost 1) - 5 units
-  // Base: HP ~400, Attack ~40
+  // TIER 1 (cost 1)
   // =====================
   {
     id: 'rabbit',
     name: 'Rabbit',
     cost: 1,
     traits: ['savanna', 'herbivore'],
-    baseStats: { hp: 400, attack: 40, attackSpeed: 0.75, range: 1, mana: 50 },
+    baseStats: {
+      hp: 560,
+      attack: 33,
+      attackSpeed: 0.66,
+      range: 1,
+      mana: 50,
+      armor: 36,
+      magicResist: 30,
+    },
     ability: {
       name: 'Burrow',
       description: 'Digs underground briefly, dodging the next attack',
@@ -46,7 +54,15 @@ export const UNIT_DEFINITIONS: UnitDefinition[] = [
     name: 'Parrot',
     cost: 1,
     traits: ['jungle', 'bird'],
-    baseStats: { hp: 350, attack: 45, attackSpeed: 0.65, range: 3, mana: 60 },
+    baseStats: {
+      hp: 320,
+      attack: 50,
+      attackSpeed: 0.68,
+      range: 3,
+      mana: 60,
+      armor: 14,
+      magicResist: 20,
+    },
     ability: {
       name: 'Screech',
       description: 'Lets out a piercing screech that reduces nearby enemies attack',
@@ -59,7 +75,15 @@ export const UNIT_DEFINITIONS: UnitDefinition[] = [
     name: 'Crab',
     cost: 1,
     traits: ['ocean', 'reptile'],
-    baseStats: { hp: 480, attack: 35, attackSpeed: 0.6, range: 1, mana: 60 },
+    baseStats: {
+      hp: 640,
+      attack: 29,
+      attackSpeed: 0.56,
+      range: 1,
+      mana: 60,
+      armor: 48,
+      magicResist: 40,
+    },
     ability: {
       name: 'Shell Guard',
       description: 'Hardens shell, gaining temporary armor',
@@ -72,7 +96,15 @@ export const UNIT_DEFINITIONS: UnitDefinition[] = [
     name: 'Lemming',
     cost: 1,
     traits: ['arctic', 'herbivore'],
-    baseStats: { hp: 420, attack: 38, attackSpeed: 0.7, range: 1, mana: 40 },
+    baseStats: {
+      hp: 400,
+      attack: 43,
+      attackSpeed: 0.72,
+      range: 1,
+      mana: 40,
+      armor: 16,
+      magicResist: 22,
+    },
     ability: {
       name: 'Stampede',
       description: 'Charges forward, dealing damage to enemies in a line',
@@ -85,7 +117,15 @@ export const UNIT_DEFINITIONS: UnitDefinition[] = [
     name: 'Gecko',
     cost: 1,
     traits: ['jungle', 'reptile'],
-    baseStats: { hp: 440, attack: 42, attackSpeed: 0.7, range: 1, mana: 50 },
+    baseStats: {
+      hp: 350,
+      attack: 58,
+      attackSpeed: 0.8,
+      range: 1,
+      mana: 50,
+      armor: 14,
+      magicResist: 16,
+    },
     ability: {
       name: 'Camouflage',
       description: 'Becomes untargetable briefly, then strikes with bonus damage',
@@ -95,15 +135,22 @@ export const UNIT_DEFINITIONS: UnitDefinition[] = [
   },
 
   // =====================
-  // TIER 2 (cost 2) - 4 units
-  // Base: HP ~550, Attack ~55
+  // TIER 2 (cost 2)
   // =====================
   {
     id: 'hyena',
     name: 'Hyena',
     cost: 2,
     traits: ['savanna', 'predator'],
-    baseStats: { hp: 550, attack: 60, attackSpeed: 0.75, range: 1, mana: 60 },
+    baseStats: {
+      hp: 500,
+      attack: 74,
+      attackSpeed: 0.84,
+      range: 1,
+      mana: 60,
+      armor: 22,
+      magicResist: 18,
+    },
     ability: {
       name: 'Pack Tactics',
       description: 'Gains attack speed for each nearby ally',
@@ -116,7 +163,15 @@ export const UNIT_DEFINITIONS: UnitDefinition[] = [
     name: 'Monkey',
     cost: 2,
     traits: ['jungle', 'herbivore'],
-    baseStats: { hp: 580, attack: 50, attackSpeed: 0.7, range: 1, mana: 50 },
+    baseStats: {
+      hp: 510,
+      attack: 54,
+      attackSpeed: 0.69,
+      range: 1,
+      mana: 50,
+      armor: 24,
+      magicResist: 28,
+    },
     ability: {
       name: 'Banana Toss',
       description: 'Throws a banana at the farthest enemy, stunning them',
@@ -129,7 +184,15 @@ export const UNIT_DEFINITIONS: UnitDefinition[] = [
     name: 'Pelican',
     cost: 2,
     traits: ['ocean', 'bird'],
-    baseStats: { hp: 480, attack: 55, attackSpeed: 0.6, range: 3, mana: 70 },
+    baseStats: {
+      hp: 430,
+      attack: 62,
+      attackSpeed: 0.64,
+      range: 3,
+      mana: 70,
+      armor: 18,
+      magicResist: 24,
+    },
     ability: {
       name: 'Fish Bomb',
       description: 'Drops a fish on a target area, dealing splash damage',
@@ -142,7 +205,15 @@ export const UNIT_DEFINITIONS: UnitDefinition[] = [
     name: 'Penguin',
     cost: 2,
     traits: ['arctic', 'bird'],
-    baseStats: { hp: 520, attack: 48, attackSpeed: 0.6, range: 2, mana: 60 },
+    baseStats: {
+      hp: 470,
+      attack: 56,
+      attackSpeed: 0.62,
+      range: 2,
+      mana: 60,
+      armor: 20,
+      magicResist: 30,
+    },
     ability: {
       name: 'Ice Slide',
       description: 'Slides across the board, knocking back and damaging enemies hit',
@@ -152,15 +223,22 @@ export const UNIT_DEFINITIONS: UnitDefinition[] = [
   },
 
   // =====================
-  // TIER 3 (cost 3) - 4 units
-  // Base: HP ~700, Attack ~70
+  // TIER 3 (cost 3)
   // =====================
   {
     id: 'zebra',
     name: 'Zebra',
     cost: 3,
     traits: ['savanna', 'herbivore'],
-    baseStats: { hp: 800, attack: 60, attackSpeed: 0.65, range: 1, mana: 70 },
+    baseStats: {
+      hp: 1020,
+      attack: 56,
+      attackSpeed: 0.62,
+      range: 1,
+      mana: 70,
+      armor: 56,
+      magicResist: 46,
+    },
     ability: {
       name: 'Herd Shield',
       description: 'Grants a shield to itself and adjacent allies',
@@ -173,7 +251,15 @@ export const UNIT_DEFINITIONS: UnitDefinition[] = [
     name: 'Crocodile',
     cost: 3,
     traits: ['jungle', 'reptile'],
-    baseStats: { hp: 750, attack: 75, attackSpeed: 0.6, range: 1, mana: 80 },
+    baseStats: {
+      hp: 620,
+      attack: 94,
+      attackSpeed: 0.69,
+      range: 1,
+      mana: 80,
+      armor: 28,
+      magicResist: 24,
+    },
     ability: {
       name: 'Death Roll',
       description: 'Grabs the current target and deals heavy damage over time',
@@ -186,7 +272,15 @@ export const UNIT_DEFINITIONS: UnitDefinition[] = [
     name: 'Shark',
     cost: 3,
     traits: ['ocean', 'predator'],
-    baseStats: { hp: 650, attack: 85, attackSpeed: 0.7, range: 1, mana: 70 },
+    baseStats: {
+      hp: 560,
+      attack: 102,
+      attackSpeed: 0.78,
+      range: 1,
+      mana: 70,
+      armor: 22,
+      magicResist: 20,
+    },
     ability: {
       name: 'Blood Frenzy',
       description: 'Gains attack speed and lifesteal when an enemy drops below 50% HP',
@@ -199,7 +293,15 @@ export const UNIT_DEFINITIONS: UnitDefinition[] = [
     name: 'Wolf',
     cost: 3,
     traits: ['arctic', 'predator'],
-    baseStats: { hp: 700, attack: 78, attackSpeed: 0.75, range: 1, mana: 60 },
+    baseStats: {
+      hp: 610,
+      attack: 90,
+      attackSpeed: 0.82,
+      range: 1,
+      mana: 60,
+      armor: 24,
+      magicResist: 22,
+    },
     ability: {
       name: 'Howl',
       description: 'Howls to boost all allies attack damage for a duration',
@@ -209,15 +311,22 @@ export const UNIT_DEFINITIONS: UnitDefinition[] = [
   },
 
   // =====================
-  // TIER 4 (cost 4) - 4 units
-  // Base: HP ~850, Attack ~85
+  // TIER 4 (cost 4)
   // =====================
   {
     id: 'lion',
     name: 'Lion',
     cost: 4,
     traits: ['savanna', 'predator'],
-    baseStats: { hp: 850, attack: 90, attackSpeed: 0.65, range: 1, mana: 80 },
+    baseStats: {
+      hp: 1180,
+      attack: 78,
+      attackSpeed: 0.62,
+      range: 1,
+      mana: 80,
+      armor: 62,
+      magicResist: 50,
+    },
     ability: {
       name: 'Roar',
       description: 'Stuns nearby enemies and reduces their armor',
@@ -230,7 +339,15 @@ export const UNIT_DEFINITIONS: UnitDefinition[] = [
     name: 'Gorilla',
     cost: 4,
     traits: ['jungle', 'herbivore'],
-    baseStats: { hp: 1020, attack: 75, attackSpeed: 0.6, range: 1, mana: 90 },
+    baseStats: {
+      hp: 1320,
+      attack: 70,
+      attackSpeed: 0.58,
+      range: 1,
+      mana: 90,
+      armor: 70,
+      magicResist: 58,
+    },
     ability: {
       name: 'Ground Pound',
       description: 'Slams the ground, dealing damage and knocking up nearby enemies',
@@ -243,7 +360,15 @@ export const UNIT_DEFINITIONS: UnitDefinition[] = [
     name: 'Octopus',
     cost: 4,
     traits: ['ocean', 'reptile'],
-    baseStats: { hp: 800, attack: 80, attackSpeed: 0.55, range: 2, mana: 80 },
+    baseStats: {
+      hp: 700,
+      attack: 84,
+      attackSpeed: 0.58,
+      range: 2,
+      mana: 80,
+      armor: 28,
+      magicResist: 36,
+    },
     ability: {
       name: 'Ink Cloud',
       description: 'Blinds enemies in an area, causing them to miss attacks',
@@ -256,7 +381,15 @@ export const UNIT_DEFINITIONS: UnitDefinition[] = [
     name: 'Walrus',
     cost: 4,
     traits: ['arctic', 'herbivore'],
-    baseStats: { hp: 1000, attack: 70, attackSpeed: 0.55, range: 1, mana: 100 },
+    baseStats: {
+      hp: 1280,
+      attack: 66,
+      attackSpeed: 0.52,
+      range: 1,
+      mana: 100,
+      armor: 74,
+      magicResist: 64,
+    },
     ability: {
       name: 'Avalanche',
       description: 'Summons an avalanche that damages and slows all enemies',
@@ -266,15 +399,22 @@ export const UNIT_DEFINITIONS: UnitDefinition[] = [
   },
 
   // =====================
-  // TIER 5 (cost 5) - 3 units
-  // Base: HP ~1000, Attack ~100
+  // TIER 5 (cost 5)
   // =====================
   {
     id: 'eagle',
     name: 'Eagle',
     cost: 5,
     traits: ['savanna', 'bird'],
-    baseStats: { hp: 850, attack: 110, attackSpeed: 0.65, range: 4, mana: 80 },
+    baseStats: {
+      hp: 760,
+      attack: 132,
+      attackSpeed: 0.74,
+      range: 4,
+      mana: 80,
+      armor: 24,
+      magicResist: 22,
+    },
     ability: {
       name: 'Dive Strike',
       description: 'Dives at the lowest HP enemy, dealing massive damage',
@@ -287,7 +427,15 @@ export const UNIT_DEFINITIONS: UnitDefinition[] = [
     name: 'Whale',
     cost: 5,
     traits: ['ocean', 'predator'],
-    baseStats: { hp: 1200, attack: 95, attackSpeed: 0.5, range: 1, mana: 100 },
+    baseStats: {
+      hp: 1420,
+      attack: 88,
+      attackSpeed: 0.48,
+      range: 1,
+      mana: 100,
+      armor: 54,
+      magicResist: 60,
+    },
     ability: {
       name: 'Tidal Wave',
       description: 'Sends a massive wave across the board, damaging and displacing all enemies',
@@ -300,7 +448,15 @@ export const UNIT_DEFINITIONS: UnitDefinition[] = [
     name: 'Polar Bear',
     cost: 5,
     traits: ['arctic', 'predator'],
-    baseStats: { hp: 1100, attack: 105, attackSpeed: 0.6, range: 1, mana: 90 },
+    baseStats: {
+      hp: 1160,
+      attack: 92,
+      attackSpeed: 0.58,
+      range: 1,
+      mana: 90,
+      armor: 44,
+      magicResist: 52,
+    },
     ability: {
       name: 'Frozen Maul',
       description: 'Mauls the current target with icy claws, dealing damage and freezing them',

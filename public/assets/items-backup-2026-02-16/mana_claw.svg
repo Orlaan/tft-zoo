@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="mana_claw">
+  <defs>
+    <linearGradient id="g-mana_claw" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="hsl(287, 62%, 50%)"/>
+      <stop offset="100%" stop-color="hsl(287, 52%, 29%)"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="56" height="56" rx="12" fill="url(#g-mana_claw)" stroke="#f7c76b" stroke-width="3"/>
+  <path d="M10 20 C18 10, 29 8, 43 11" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="3" stroke-linecap="round"/>
+  
+    <g transform="translate(16,16)">
+      <circle cx="8" cy="8" r="8" fill="rgba(6,8,14,0.28)"/>
+      <g transform="translate(-8,-8) scale(0.42)">
+        <path d="M18 44 L24 18 L29 44" fill="none" stroke="#f8f6ff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M28 44 L34 16 L38 44" fill="none" stroke="#f8f6ff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M37 44 L44 19 L47 44" fill="none" stroke="#f8f6ff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+    </g>
+    <g transform="translate(32,16)">
+      <circle cx="8" cy="8" r="8" fill="rgba(6,8,14,0.28)"/>
+      <g transform="translate(18,-8) scale(0.42)">
+        <path d="M22 30 L30 22 L38 30 L30 38 Z" fill="none" stroke="#ebfff8" stroke-width="3"/>
+        <path d="M30 38 L38 30 L46 38 L38 46 Z" fill="none" stroke="#ebfff8" stroke-width="3"/>
+        <path d="M14 38 L22 30 L30 38 L22 46 Z" fill="none" stroke="#ebfff8" stroke-width="3"/>
+      </g>
+    </g>
+    <path d="M22 44 L32 18 L42 44 Z" fill="none" stroke="#fff8de" stroke-width="4" stroke-linejoin="round"/>
+  
+</svg>
